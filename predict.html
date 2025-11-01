@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Network Intrusion Detection</h2>
+    <p>Enter the network traffic parameters for analysis:</p>
+    
+    <form method="POST">
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="attack_neptune">Attack Neptune (0 or 1)</label>
+                <input type="number" id="attack_neptune" name="attack_neptune" min="0" max="1" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="attack_normal">Attack Normal (0 or 1)</label>
+                <input type="number" id="attack_normal" name="attack_normal" min="0" max="1" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="attack_satan">Attack Satan (0 or 1)</label>
+                <input type="number" id="attack_satan" name="attack_satan" min="0" max="1" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="count">Count</label>
+                <input type="number" step="any" id="count" name="count" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="dst_host_diff_srv_rate">Dst Host Diff Srv Rate</label>
+                <input type="number" step="any" id="dst_host_diff_srv_rate" name="dst_host_diff_srv_rate" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="dst_host_same_src_port_rate">Dst Host Same Src Port Rate</label>
+                <input type="number" step="any" id="dst_host_same_src_port_rate" name="dst_host_same_src_port_rate" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="dst_host_same_srv_rate">Dst Host Same Srv Rate</label>
+                <input type="number" step="any" id="dst_host_same_srv_rate" name="dst_host_same_srv_rate" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="dst_host_srv_count">Dst Host Srv Count</label>
+                <input type="number" id="dst_host_srv_count" name="dst_host_srv_count" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="flag_S0">Flag S0 (0 or 1)</label>
+                <input type="number" id="flag_S0" name="flag_S0" min="0" max="1" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="flag_SF">Flag SF (0 or 1)</label>
+                <input type="number" id="flag_SF" name="flag_SF" min="0" max="1" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="last_flag">Last Flag (0 or 1)</label>
+                <input type="number" id="last_flag" name="last_flag" min="0" max="1" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="logged_in">Logged In (0 or 1)</label>
+                <input type="number" id="logged_in" name="logged_in" min="0" max="1" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="same_srv_rate">Same Srv Rate</label>
+                <input type="number" step="any" id="same_srv_rate" name="same_srv_rate" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="serror_rate">Serror Rate</label>
+                <input type="number" step="any" id="serror_rate" name="serror_rate" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="service_http">Service HTTP (0 or 1)</label>
+                <input type="number" id="service_http" name="service_http" min="0" max="1" required>
+            </div>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Analyze Network Traffic</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="result-container">
+    <h2>Network Traffic Analysis Results</h2>
+    
+    <div class="results-summary">
+        
+        
+        <div class="summary-item">
+            <h3>Detection Summary</h3>
+            <div class="detection-result">
+                {% if cnn_pred_class == 0 and lstm_pred_class == 0 %}
+                    <div class="result-banner normal">
+                        <h4>Normal Traffic Detected</h4>
+                        <p>Both models agree this is legitimate network activity</p>
+                    </div>
+                {% else %}
+                    <div class="result-banner attack">
+                        <h4>Intrusion Detected</h4>
+                        <p>Network activity classified as: 
+                            {% if cnn_pred_class == lstm_pred_class %}
+                                {{ cnn_pred_name }}
+                            {% else %}
+                                {{ cnn_pred_name }} (CNN) / {{ lstm_pred_name }} (LSTM)
+                            {% endif %}
+                        </p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="results">
+        <div class="model-result">
+            <h3>CNN Model Prediction</h3>
+            <div class="prediction-detail">
+                <center>
+                <div class="class-label" style="color: red;"> {{ clss[cnn_pred_class] }} </div>
+                </center>
+                <div class="confidence-level">
+                    <div class="confidence-label">Confidence: {{ "%.2f"|format(cnn_pred_probs[cnn_pred_class] * 100) }}%</div>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" style="width: {{ cnn_pred_probs[cnn_pred_class] * 100 }}%;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="probability-distribution">
+                <h4>Probability Distribution</h4>
+                {% for prob in cnn_pred_probs %}
+                    <div class="class-probability">
+                        <span class="class-name"> {{ clss[loop.index0] }}:</span>
+                        <span class="probability-value">{{ "%.4f"|format(prob) }}</span>
+                        <div class="probability-bar">
+                            <div class="probability-fill" style="width: {{ prob * 100 }}%;"></div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div class="model-result">
+            <h3>LSTM Model Prediction</h3>
+            <div class="prediction-detail">
+                <center>
+                <div class="class-label" style="color: red;"> {{ clss[lstm_pred_class] }} </div>
+                </center>
+                <div class="confidence-level">
+                    <div class="confidence-label">Confidence: {{ "%.2f"|format(lstm_pred_probs[lstm_pred_class] * 100) }}%</div>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" style="width: {{ lstm_pred_probs[lstm_pred_class] * 100 }}%;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="probability-distribution">
+                <h4>Probability Distribution</h4>
+                {% for prob in lstm_pred_probs %}
+                    <div class="class-probability">
+                        <span class="class-name"> {{ clss[loop.index0] }}:</span>
+                        <span class="probability-value">{{ "%.4f"|format(prob) }}</span>
+                        <div class="probability-bar">
+                            <div class="probability-fill" style="width: {{ prob * 100 }}%;"></div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="result-actions">
+        <a href="{{ url_for('predict') }}" class="btn btn-primary">Analyze Another</a>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Return to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

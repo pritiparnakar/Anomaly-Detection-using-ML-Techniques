@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard">
+    <h2>Welcome, {{ username }}!</h2>
+    <p class="subtitle">Network Intrusion Detection System Dashboard</p>
+    
+    <div class="dashboard-summary">
+        <div class="summary-card">
+            <h3>About This System</h3>
+            <p>Our Network Intrusion Detection System uses advanced deep learning models to classify network traffic into five categories:</p>
+            <ul>
+                <li><strong>Normal</strong> - Legitimate network traffic</li>
+                <li><strong>DDoS</strong> - Distributed Denial of Service attacks</li>
+                <li><strong>Probe</strong> - Surveillance and probing attacks</li>
+                <li><strong>U2R</strong> - User to Root attacks</li>
+                <li><strong>R2L</strong> - Remote to Local attacks</li>
+            </ul>
+            <p>The system employs both CNN and LSTM models to analyze network patterns and detect potential security threats in real-time.</p>
+        </div>
+        
+        <div class="summary-card">
+            <h3>How It Works</h3>
+            <ol>
+                <li>Network traffic data is collected and preprocessed</li>
+                <li>15 key features are extracted from the network packets</li>
+                <li>Both CNN and LSTM models analyze the features simultaneously</li>
+                <li>Results are compared and presented with confidence scores</li>
+                <li>Administrators receive alerts for detected intrusions</li>
+            </ol>
+            <a href="{{ url_for('predict') }}" class="btn btn-primary">Try Detection Now</a>
+        </div>
+    </div>
+    
+    <div class="model-performance">
+        <h2>Model Performance Metrics</h2>
+        
+        <div class="model-comparison">
+            <div class="model-card">
+                <h3>CNN Model Performance</h3>
+                <div class="performance-graphs">
+                    <div class="graph-container">
+                        <h4>Accuracy</h4>
+                        <img src="{{ url_for('static', filename='images/cnn_accuracy.png') }}" alt="CNN Accuracy">
+                    </div>
+                    <div class="graph-container">
+                        <h4>Loss</h4>
+                        <img src="{{ url_for('static', filename='images/cnn_loss.png') }}" alt="CNN Loss">
+                    </div>
+                    <div class="graph-container">
+                        <h4>Confusion Matrix</h4>
+                        <img src="{{ url_for('static', filename='images/cnn_confusion_matrix.png') }}" alt="CNN Confusion Matrix">
+                    </div>
+                    <div class="graph-container">
+                        <h4>ROC Curve</h4>
+                        <img src="{{ url_for('static', filename='images/cnn_roc_curve.png') }}" alt="CNN ROC Curve">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="model-card">
+                <h3>LSTM Model Performance</h3>
+                <div class="performance-graphs">
+                    <div class="graph-container">
+                        <h4>Accuracy</h4>
+                        <img src="{{ url_for('static', filename='images/lstm_accuracy.png') }}" alt="LSTM Accuracy">
+                    </div>
+                    <div class="graph-container">
+                        <h4>Loss</h4>
+                        <img src="{{ url_for('static', filename='images/lstm_loss.jpg') }}" alt="LSTM Loss">
+                    </div>
+                    <div class="graph-container">
+                        <h4>Confusion Matrix</h4>
+                        <img src="{{ url_for('static', filename='images/lstm_confusion_matrix.png') }}" alt="LSTM Confusion Matrix">
+                    </div>
+                    <div class="graph-container">
+                        <h4>ROC Curve</h4>
+                        <img src="{{ url_for('static', filename='images/lstm_roc_curve.png') }}" alt="LSTM ROC Curve">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="dashboard-actions">
+        <a href="{{ url_for('predict') }}" class="card">
+            <h3>Make Prediction</h3>
+            <p>Analyze network traffic using our CNN and LSTM models</p>
+        </a>
+        
+        <a href="{{ url_for('index') }}" class="card">
+            <h3>Learn More</h3>
+            <p>Read about our project and methodology</p>
+        </a>
+    </div>
+</div>
+{% endblock %}

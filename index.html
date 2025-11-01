@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero">
+    <h1>Network Intrusion Detection System</h1>
+    <p class="subtitle">Advanced Deep Learning for Network Security</p>
+    
+    <div class="hero-content">
+        <div class="hero-text">
+            <p>Our system leverages cutting-edge Convolutional Neural Networks (CNN) and Long Short-Term Memory (LSTM) models to detect and classify network intrusions in real-time.</p>
+            
+            <h2>Detection Categories</h2>
+            <ul>
+                <li><strong>Normal:</strong> Regular network traffic with no malicious intent</li>
+                <li><strong>DDoS:</strong> Distributed Denial of Service attacks that overwhelm systems</li>
+                <li><strong>Probe:</strong> Surveillance and other probing attacks</li>
+                <li><strong>U2R:</strong> User to Root attacks that exploit vulnerabilities</li>
+                <li><strong>R2L:</strong> Remote to Local attacks from unauthorized users</li>
+            </ul>
+            
+            <div class="cta-buttons">
+                {% if not session.user_id %}
+                    <a href="{{ url_for('register') }}" class="btn btn-primary">Get Started</a>
+                    <a href="{{ url_for('login') }}" class="btn btn-secondary">Login</a>
+                {% else %}
+                    <a href="{{ url_for('predict') }}" class="btn btn-primary">Make Prediction</a>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">View Dashboard</a>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="hero-visual">
+            <div class="performance-showcase">
+                <h3>Model Accuracy Comparison</h3>
+                <div class="accuracy-bars">
+                    <div class="accuracy-bar">
+                        <div class="bar-label">CNN</div>
+                        <div class="bar-container">
+                            <div class="bar-fill cnn-fill" style="width: 98%;">98%</div>
+                        </div>
+                    </div>
+                    <div class="accuracy-bar">
+                        <div class="bar-label">LSTM</div>
+                        <div class="bar-container">
+                            <div class="bar-fill lstm-fill" style="width: 96%;">96%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="features">
+        <div class="feature">
+            <h3>Real-time Detection</h3>
+            <p>Immediate analysis and classification of network traffic patterns for prompt threat response.</p>
+        </div>
+        <div class="feature">
+            <h3>Dual Model Approach</h3>
+            <p>Combines CNN for spatial pattern recognition and LSTM for temporal sequence analysis.</p>
+        </div>
+        <div class="feature">
+            <h3>Comprehensive Reporting</h3>
+            <p>Detailed analysis results with confidence scores from both models for informed decision making.</p>
+        </div>
+    </div>
+    
+    <div class="technical-details">
+        <h2>Technical Implementation</h2>
+        <p>Our system analyzes 15 key network features to detect intrusions:</p>
+        
+        <div class="features-grid">
+            <div class="feature-item">
+                <h4>Attack Indicators</h4>
+                <ul>
+                    <li>Neptune Attack</li>
+                    <li>Normal Traffic</li>
+                    <li>Satan Attack</li>
+                </ul>
+            </div>
+            
+            <div class="feature-item">
+                <h4>Connection Metrics</h4>
+                <ul>
+                    <li>Count</li>
+                    <li>Logged In</li>
+                    <li>Last Flag</li>
+                </ul>
+            </div>
+            
+            <div class="feature-item">
+                <h4>Host-based Features</h4>
+                <ul>
+                    <li>Destination Host Diff Service Rate</li>
+                    <li>Destination Host Same Source Port Rate</li>
+                    <li>Destination Host Same Service Rate</li>
+                    <li>Destination Host Service Count</li>
+                </ul>
+            </div>
+            
+            <div class="feature-item">
+                <h4>Service Features</h4>
+                <ul>
+                    <li>Flag S0</li>
+                    <li>Flag SF</li>
+                    <li>Same Service Rate</li>
+                    <li>Service Error Rate</li>
+                    <li>HTTP Service</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
