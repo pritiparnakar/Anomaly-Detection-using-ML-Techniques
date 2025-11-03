@@ -1,0 +1,10 @@
+flask
+tensorflow
+keras
+scikit-learn
+numpy
+pandas
+matplotlib
+gunicorn
+joblib
+h5py
